@@ -39,7 +39,7 @@ Core workflow:
   gm packages [list]           Print the tracked package list
 
 AI Usage Monitoring:
-  gm usage [options]           Interactive TUI for watching AI usage (ccusage + ccusage-codex)
+  gm usage [options]           Interactive TUI for watching AI usage (ccusage claude + codex)
     --interval <seconds>       Refresh interval (default: 60)
     --since <date>             Filter usage since date (YYYYMMDD format)
 
@@ -726,7 +726,7 @@ function main() {
         console.log('  --interval <seconds>  Refresh interval (default: 60)');
         console.log('  --since <date>        Filter usage since date (YYYYMMDD format)');
         console.log('');
-        console.log('Interactive TUI for monitoring AI usage from ccusage and ccusage-codex.');
+        console.log('Interactive TUI for monitoring AI usage from ccusage (claude + codex).');
         console.log('Press q or ESC to quit, use arrow keys or j/k to scroll.');
         return;
       }

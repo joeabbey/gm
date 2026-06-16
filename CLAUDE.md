@@ -46,7 +46,7 @@ gm doctor
 - **`lib/status.js`**: Status file parsing and summarization. Reads cached JSON and categorizes packages into `updates`, `errors`, and `missing`.
 - **`lib/claude.js`**: Special handling for the standalone `claude` binary. Probes via `which claude` and `claude --version`, allowing gm to treat it as the authoritative install for `@anthropic-ai/claude-code`.
 - **`lib/doctor.js`**: Environment diagnostics (Node.js, npm, cache/config paths).
-- **`lib/usage-watch.js`**: TUI implementation using `blessed` library for monitoring AI usage from `ccusage` and `ccusage-codex`.
+- **`lib/usage-watch.js`**: TUI implementation using `blessed` library for monitoring AI usage from `ccusage` (v20+ unified CLI: `ccusage claude daily` and `ccusage codex daily`).
 
 ### Background Scripts (scripts/)
 - **`scripts/check-updates.js`**: Queries npm for installed versions (`npm ls -g`) and latest versions (`npm view`), then writes `~/.cache/gm/status.json` with update status for each tracked package.
@@ -98,7 +98,7 @@ Config loading tries paths in order:
 
 ## AI Usage TUI (`gm usage`)
 
-The TUI (lib/usage-watch.js) merges and interlaces daily usage data from both `ccusage` and `ccusage-codex` by spawning each command with date filters, parsing their output, and rendering a combined table using `blessed`. Features:
+The TUI (lib/usage-watch.js) merges and interlaces daily usage data from `ccusage` (v20+) by spawning `ccusage claude daily --json` and `ccusage codex daily --json` with date filters, parsing their output, and rendering a combined table using `blessed`. (Bare `ccusage daily` is avoided because in v20 it aggregates all detected agents.) Features:
 - Auto-refresh at configurable intervals
 - Color-coded by source (cyan for Claude, magenta for Codex)
 - Keyboard navigation (q/ESC to quit, arrows/j/k to scroll)
