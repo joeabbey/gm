@@ -30,7 +30,7 @@ The scripts only rely on Node.js and work across macOS and Linux.
 
 - `gm status` — friendly status panel; add `--refresh` to force a fresh check or `--json` for automation.
 - `gm update` — install the latest version of every tracked package (uses `claude update` when the native CLI is present).
-- `gm usage` — interactive TUI for monitoring AI usage (merges data from `ccusage` and `ccusage-codex`). See [AI Usage Monitoring](#ai-usage-monitoring) below.
+- `gm usage` — interactive TUI for monitoring AI usage (merges Claude and Codex data from `ccusage`). See [AI Usage Monitoring](#ai-usage-monitoring) below.
 - `gm packages add <name>` / `gm packages remove <name>` — adjust the tracked list without editing JSON; append `--` spaced names for multiple packages.
 - `gm packages list` — print the current list; equivalent to `gm packages`.
 - `gm doctor` — sanity-check Node/npm availability, cache/config paths, and other prerequisites.
@@ -38,7 +38,7 @@ The scripts only rely on Node.js and work across macOS and Linux.
 
 ## AI Usage Monitoring
 
-`gm usage` provides a beautiful terminal UI for watching your AI usage across Claude and OpenAI Codex:
+`gm usage` provides a beautiful terminal UI for watching your AI usage across Claude and OpenAI Codex. It reads both from the unified [`ccusage`](https://www.npmjs.com/package/ccusage) v20+ CLI (`ccusage claude daily` and `ccusage codex daily`) — the standalone `@ccusage/codex` / `ccusage-codex` package is deprecated and no longer required, so you can `npm uninstall -g @ccusage/codex`:
 
 ```bash
 # Watch with default 60s refresh
@@ -49,7 +49,7 @@ gm usage --interval 30 --since 20251002
 ```
 
 **Features:**
-- 📊 Merged, interlaced view of daily usage from both `ccusage` and `ccusage-codex`
+- 📊 Merged, interlaced view of daily usage from `ccusage` (Claude + Codex)
 - 🎨 Color-coded by source (cyan for Claude, magenta for Codex)
 - 📈 Detailed token breakdown: Input, Output, Cache Reads, Cache Writes
 - 💰 Real-time cost tracking
